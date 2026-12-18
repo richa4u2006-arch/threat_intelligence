@@ -12,7 +12,10 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import HTTPException
 import httpx
-import psycopg
+try:
+    import psycopg
+except ImportError:
+    from . import pgcompat as psycopg
 
 from .indicators import target
 from . import providers
@@ -240,7 +243,7 @@ async def scheduler(dsn):
     while True:
         try:
             await asyncio.to_thread(sync, dsn)
-        except psycopg.Error:
+        except ((psycopg.Error,) if psycopg else ()):
             print("Feed database unavailable. Check feeds.sql and connection.", flush=True)
         await asyncio.sleep(900)
 

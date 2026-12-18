@@ -334,7 +334,7 @@ export function documentFor(r: Result, url: boolean): TDocumentDefinitions {
       ),
     );
   return {
-    info: { title: "AegisTrace investigation report", author: "AegisTrace" },
+    info: { title: "ProbeSafe investigation report", author: "ProbeSafe" },
     pageSize: "A4",
     pageMargins: [44, 68, 44, 56],
     defaultStyle: {
@@ -348,7 +348,7 @@ export function documentFor(r: Result, url: boolean): TDocumentDefinitions {
       stack: [
         {
           columns: [
-            { text: "AEGISTRACE", fontSize: 12, bold: true },
+            { text: "PROBESAFE", fontSize: 12, bold: true },
             {
               text: r.databaseOnly ? "Database check" : "Reputation check",
               alignment: "right",
@@ -386,7 +386,7 @@ export function documentFor(r: Result, url: boolean): TDocumentDefinitions {
       fontSize: 9,
       color: grey,
       columns: [
-        { text: "AegisTrace   /   " + generated + " UTC" },
+        { text: "ProbeSafe   /   " + generated + " UTC" },
         { text: page + "  /  " + total, alignment: "right" },
       ],
     }),
@@ -400,5 +400,5 @@ export function documentFor(r: Result, url: boolean): TDocumentDefinitions {
 export async function saveReport(r: Result, url: boolean) {
   await pdfMake
     .createPdf(documentFor(r, url))
-    .download("AegisTrace-" + r.at.slice(0, 10) + ".pdf");
+    .download("ProbeSafe-" + r.at.slice(0, 10) + ".pdf");
 }

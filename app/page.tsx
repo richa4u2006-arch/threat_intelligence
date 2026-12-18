@@ -234,15 +234,16 @@ export default function Page() {
         <div className="wrap nav">
           <div className="brandGroup">
             <button
+              suppressHydrationWarning
               className="brand"
-              aria-label="AegisTrace"
+              aria-label="ProbeSafe"
               onClick={() => reset()}
             >
               <img
-                src="/aegistrace.svg"
-                width="168"
+                src="/probesafe.svg"
+                width="154"
                 height="23"
-                alt="AegisTrace"
+                alt="ProbeSafe"
               />
             </button>
             <span className="brandBadge">
@@ -252,6 +253,7 @@ export default function Page() {
           </div>
           <nav className="navActions" aria-label="Primary navigation">
             <button
+              suppressHydrationWarning
               className={!tool ? "navPill active" : "navPill"}
               onClick={() => {
                 reset();
@@ -262,6 +264,7 @@ export default function Page() {
               <span className="hideMobile">Checker</span>
             </button>
             <button
+              suppressHydrationWarning
               className={tool === "Bulk check" ? "navPill active" : "navPill"}
               onClick={() => {
                 reset();
@@ -273,6 +276,7 @@ export default function Page() {
               <span className="hideMobile">Bulk</span>
             </button>
             <button
+              suppressHydrationWarning
               className={tool === "Extract IOCs" ? "navPill active" : "navPill"}
               onClick={() => {
                 reset();
@@ -378,6 +382,7 @@ export default function Page() {
                   <div className="entry">
                     <Link2 size={20} />
                     <input
+                      suppressHydrationWarning
                       autoComplete="off"
                       spellCheck={false}
                       ref={ref}
@@ -391,7 +396,7 @@ export default function Page() {
                         setError("");
                       }}
                     />
-                    <button className="black">
+                    <button suppressHydrationWarning className="black">
                       Check
                       <ArrowRight size={17} />
                     </button>
@@ -418,6 +423,7 @@ export default function Page() {
                 </form>
                 <nav className="toolLinks" aria-label="Investigation tools">
                   <button
+                    suppressHydrationWarning
                     className="toolTile"
                     onClick={() => {
                       reset();
@@ -429,6 +435,7 @@ export default function Page() {
                     Bulk check
                   </button>
                   <button
+                    suppressHydrationWarning
                     className="toolTile"
                     onClick={() => {
                       reset();

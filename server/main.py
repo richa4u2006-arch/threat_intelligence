@@ -4,12 +4,18 @@ from dotenv import load_dotenv
 from .indicators import target
 from . import providers, feeds, dashboard
 from contextlib import asynccontextmanager
-from psycopg_pool import ConnectionPool
+try:
+    import psycopg
+    from psycopg_pool import ConnectionPool
+    PG_ERRORS = (psycopg.Error, TimeoutError)
+except ImportError:
+    from . import pgcompat as psycopg
+    from .pgcompat import ConnectionPool, PoolTimeout
+    PG_ERRORS = (psycopg.Error, PoolTimeout, TimeoutError)
 from math import ceil
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import httpx
-import psycopg
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
@@ -28,6 +34,8 @@ pool = None
 async def lifespan(app):
     global pool
     if DB and LIVE:
+        if ConnectionPool is None:
+            raise RuntimeError("PostgreSQL driver unavailable (psycopg/libpq blocked or missing). Clear DATABASE_URL for live-only checks or install signed libpq.dll.")
         pool = ConnectionPool(DB, min_size=1, max_size=3, max_waiting=8, timeout=3,
                               kwargs={"connect_timeout":4,"prepare_threshold":None}, open=True)
     task = asyncio.create_task(feeds.scheduler(DB)) if FEEDS else None
@@ -232,7 +240,7 @@ class Batch(BaseModel):
 async def feed_rows(values):
     try:
         return await asyncio.wait_for(asyncio.to_thread(feeds.lookup,pool,values),5)
-    except (psycopg.Error,TimeoutError):
+    except PG_ERRORS:
         raise HTTPException(503) from None
 
 last_batch = 0
@@ -265,7 +273,7 @@ async def live(data:Lookup,request:Request):
     if not names or names!=data.recipients: raise HTTPException(400)
     try:
         use_vt = await asyncio.wait_for(asyncio.to_thread(reserve, names), 8)
-    except (psycopg.Error,TimeoutError):
+    except PG_ERRORS:
         raise HTTPException(503) from None
     async with httpx.AsyncClient(timeout=4,trust_env=False,headers={"Accept-Encoding":"identity","Accept":"application/json"}) as client:
         async def lookup(name):

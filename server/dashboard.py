@@ -2,9 +2,15 @@
 from datetime import date, datetime, timezone, timedelta
 from time import monotonic
 from typing import Literal
-import psycopg
-from psycopg.rows import dict_row
-from psycopg_pool import PoolTimeout
+try:
+    import psycopg
+    from psycopg.rows import dict_row
+    from psycopg_pool import PoolTimeout
+    PG_ERRORS = (psycopg.Error, PoolTimeout)
+except ImportError:
+    from . import pgcompat as psycopg
+    from .pgcompat import PoolTimeout, dict_row
+    PG_ERRORS = (psycopg.Error, PoolTimeout)
 from pydantic import BaseModel, Field
 from fastapi import HTTPException
 from . import feeds
@@ -224,5 +230,5 @@ def read(pool, filters=None, span=7):
             cur.execute("set transaction isolation level repeatable read, read only")
             cur.execute("set local statement_timeout='5s'")
             return summary(cur, span) if filters is None else records(cur, filters)
-    except (psycopg.Error, PoolTimeout):
+    except PG_ERRORS:
         raise HTTPException(503, "Dashboard data unavailable") from None

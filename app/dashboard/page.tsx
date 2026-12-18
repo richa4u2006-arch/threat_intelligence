@@ -559,6 +559,9 @@ function Details({ row, close }: { row: Row; close: () => void }) {
 }
 
 export default function Intelligence() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return <div className="ti" />;
   return (
     <ReducedMotionConfig>
       <Dashboard />
@@ -626,7 +629,7 @@ function Dashboard() {
     table.current?.scrollIntoView({ block: "start" });
   }
   useEffect(() => {
-    document.title = "Threat intelligence · AegisTrace";
+    document.title = "Threat intelligence · ProbeSafe";
     const timer = setInterval(() => {
       if (!document.hidden) refresh((n) => n + 1);
     }, 60000);
@@ -778,7 +781,7 @@ function Dashboard() {
       )}
       <aside className={menu ? "open" : ""}>
         <a href="/dashboard" className="ti-brand">
-          <img src="/aegistrace.svg" width="156" alt="AegisTrace" />
+          <img src="/probesafe.svg" width="144" alt="ProbeSafe" />
         </a>
         <button
           className={!source && !kind ? "active" : ""}

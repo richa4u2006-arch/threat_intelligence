@@ -30,7 +30,7 @@ export function timelineEvents(r: Result) {
   const at = Date.parse(r.at) / 1000;
   const events = [
     {
-      source: "AegisTrace",
+      source: "ProbeSafe",
       label: "Report generated",
       stamp: at,
       epoch: String(at),

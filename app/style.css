@@ -1719,7 +1719,7 @@ summary svg:last-child {
     padding: 0;
   }
   .report:before {
-    content: "AegisTrace · Investigation report";
+    content: "ProbeSafe · Investigation report";
     display: block;
     margin-bottom: 20px;
     font-weight: 600;
