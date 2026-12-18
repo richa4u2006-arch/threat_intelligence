@@ -1,0 +1,459 @@
+.toolLinks,
+.batchControls,
+.listInput > div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolLinks {
+  margin-top: 20px;
+}
+
+.toolTile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 520;
+}
+
+.toolTile svg {
+  color: var(--accent);
+}
+
+.toolTile:hover {
+  border-color: var(--border-strong);
+  background: rgba(34, 211, 238, 0.08);
+  color: var(--text-strong);
+}
+
+.copyValue:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tools {
+  max-width: 1060px;
+  margin: auto;
+  padding: 28px 0 80px;
+  overflow-wrap: anywhere;
+}
+
+.tools .actions button:not(.black) {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass);
+  color: var(--text);
+}
+
+.tools .actions button:not(.black):hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+.tools button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.tools .warn {
+  margin-top: 20px;
+}
+
+.toolBody {
+  max-width: 760px;
+  margin: clamp(32px, 6vh, 72px) auto 0;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(24px, 3.5vw, 40px);
+  box-shadow: 0 24px 60px rgba(2, 6, 14, 0.45);
+}
+
+.tools h1 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+.toolBody .intro {
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+
+.listInput {
+  border: 1px dashed rgba(148, 163, 184, 0.32);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: rgba(8, 13, 24, 0.85);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.listInput:focus-within {
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+}
+
+.listInput textarea {
+  display: block;
+  resize: vertical;
+  border: none;
+  outline: none;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-strong);
+  width: 100%;
+  min-height: 160px;
+  padding: 6px;
+}
+
+.listInput textarea::placeholder {
+  color: #6b7f99;
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+
+.listInput > div {
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.listInput > div button:not(.black) {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.classRow,
+.timeline li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.batchControls input,
+.batchControls select {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-strong);
+  padding: 9px 14px;
+  font: inherit;
+  max-width: 100%;
+}
+
+.batchControls input:focus,
+.batchControls select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.timeline li > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  line-height: 1.55;
+}
+
+.scanTime {
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+
+.scanTime span {
+  color: var(--muted);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.scanTime span::before {
+  content: " · ";
+}
+
+.timeline .scanTime span,
+.domainFacts .scanTime span {
+  display: block;
+}
+
+.timeline .scanTime span::before,
+.domainFacts .scanTime span::before {
+  content: none;
+}
+
+.report tbody td:last-child {
+  white-space: normal;
+}
+
+.copyValue {
+  gap: 5px;
+  vertical-align: baseline;
+  margin-left: 7px;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.batch {
+  margin-top: 32px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.batch > p {
+  margin: 14px 0 10px;
+  max-width: 740px;
+  color: var(--muted);
+}
+
+.batch small,
+.batchRow strong {
+  display: block;
+}
+
+.batch .actions {
+  margin: 18px 0 12px;
+}
+
+.batchControls {
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 22px 0 16px;
+  font-size: 14px;
+}
+
+.batchControls input {
+  flex: 1;
+  min-width: 170px;
+}
+
+.batchControls button {
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.batchControls button:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+.batchRow {
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto auto;
+  gap: 18px;
+  align-items: center;
+  padding: 15px 8px;
+  font-size: 14.5px;
+  transition: background-color 0.14s;
+}
+
+.batchRow:hover {
+  background: rgba(34, 211, 238, 0.04);
+}
+
+.batchRow strong,
+.timeline strong,
+.classRow strong {
+  font-weight: 560;
+  color: var(--text-strong);
+}
+
+.batchRow label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  grid-column: span 2;
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+
+.batchRow input {
+  flex: none;
+  accent-color: var(--accent);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.batchRow button {
+  justify-self: end;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.batchRow button:hover {
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+.reportBlock {
+  margin: 34px 0 42px;
+}
+
+.report .reportBlock p,
+.report .coverageNote {
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 720px;
+  margin: 8px 0 18px;
+}
+
+.classRow {
+  grid-template-columns: 1fr 2fr;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-glass);
+  margin-bottom: 10px;
+}
+
+.classRow dl {
+  margin: 0;
+}
+
+.classRow dl > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 28%) 1fr;
+  gap: 12px;
+  padding-bottom: 6px;
+}
+
+.classRow dt {
+  color: var(--muted);
+}
+
+.classRow dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-strong);
+}
+
+.timeline {
+  padding: 20px 22px;
+  margin: 18px 0 0;
+  list-style: none;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 22px 24px;
+  border-left: 1px solid rgba(34, 211, 238, 0.25);
+  grid-template-columns: 1fr 2fr;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.75);
+}
+
+.report tbody th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .toolLinks {
+    gap: 10px;
+  }
+  .toolTile {
+    font-size: 13px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .batchRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .batchRow label {
+    grid-column: 1/-1;
+  }
+  .batchRow > div:nth-child(2) {
+    max-width: 115px;
+  }
+  .batchControls input {
+    flex-basis: 100%;
+    font-size: 16px;
+  }
+  .timeline li,
+  .classRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .tools .actions {
+    gap: 10px;
+  }
+  .listInput {
+    padding: 12px;
+  }
+  .toolBody {
+    margin-top: 24px;
+  }
+}
+
+@media print {
+  .copyValue {
+    display: none;
+  }
+  .reportBlock {
+    margin: 20px 0;
+  }
+  .report h2,
+  .reportBlock p {
+    break-after: avoid;
+  }
+  .classRow,
+  .timeline li,
+  .engine {
+    break-inside: avoid;
+  }
+  .timeline li {
+    padding-bottom: 12px;
+  }
+  .report .summaryGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .report .reportBlock,
+  .report table {
+    font-size: 12px;
+  }
+  .report td,
+  .report th {
+    padding-block: 9px;
+  }
+}
