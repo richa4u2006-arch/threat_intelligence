@@ -1,63 +1,69 @@
-# TrustIssues
+# ProbeSafe
 
-Check a domain, URL, public IP address or SHA-256 hash against existing reputation reports. For URLs, TrustIssues checks the host without opening the link.
+Zero-execution threat intelligence and Indicator of Compromise (IOC) reputation platform. Check a domain, HTTP/HTTPS URL, public IPv4/IPv6 address, or SHA-256 hash against reputation providers and public threat feeds without opening the destination or leaking URL paths, queries, credentials, or local files.
 
-[Open TrustIssues](https://ti.shubhamrawat.me) · [Download ZIP](https://github.com/shubhamrawat-gh/Trust-Issues/archive/refs/heads/main.zip) · [Optional dashboard setup](docs/FEEDS.md)
+[Repository](https://github.com/richa4u2006-arch/threat_intelligence) · [Download ZIP](https://github.com/richa4u2006-arch/threat_intelligence/archive/refs/heads/main.zip) · [Supabase & dashboard setup](docs/FEEDS.md)
+
+*(Adapted from upstream [TrustIssues](https://github.com/shubhamrawat-gh/Trust-Issues) with a dark obsidian-navy & cyan cyber-forensic UI redesign, **ProbeSafe** branding, and pure-Python `pg8000` fallback support for Windows.)*
+
+## Features
+
+- **Single Indicator Checker (`/`):** Live indicator-type detection (`URL host`, `Domain`, `IPv4 / IPv6`, `SHA-256`), Inspection Telemetry deck, animated scanning globe, **Policy 0.2** priority score (0–100), separate 3-source **Provider vote**, searchable VirusTotal engine breakdown, domain registration/DNS/TLS facts, and offline A4 PDF export (**Get report**).
+- **Bulk Check & Extract IOCs:** Parse `.txt`, `.csv`, and `.log` files (up to 1 MB) or pasted logs completely inside the browser. Run **Extended check** (up to 10 live lookups), **Check database** (up to 500 indicators against local Supabase feeds), or **Export CSV** (formula-escaped).
+- **Threat Intelligence Dashboard (`/dashboard`):** Live feed health, 4 KPI cards, 7-day UTC calendar, Repeat IPs trend chart, interactive 3D C2 locations globe, Country/C2-tag rankings, filterable feed records table, and slide-over details drawer with one-click **Open in checker** handoff.
 
 ## Run locally
 
-Install **Node.js 22+** and **Python 3.11+** with `pip` and `venv`. No database is required.
+Install **Node.js 22+** (24 LTS or 26 LTS) and **Python 3.11+** with `pip` and `venv`. No database is required for live checks.
 
 ```sh
-git clone https://github.com/shubhamrawat-gh/Trust-Issues.git
-cd Trust-Issues
+git clone https://github.com/richa4u2006-arch/threat_intelligence.git
+cd threat_intelligence
 npm run setup
 ```
 
-If you downloaded the ZIP, extract it and run `npm run setup` inside the project folder. Setup installs dependencies and creates `.env` from [the template](.env.example).
+> **Windows PowerShell note:** If PowerShell's execution policy blocks `npm.ps1`, use `npm.cmd` (for example `npm.cmd run setup`, `npm.cmd run dev`, `npm.cmd start`).
 
-1. Add your key to `VIRUSTOTAL_API_KEY` in `.env`. VirusTotal covers all four input types. Leave the other settings at their defaults.
-2. Run `npm start` or double-click `Start-TrustIssues.cmd` on Windows.
-3. Open [localhost:8341](http://127.0.0.1:8341), enter a value and press **Check**. Choose **Get report** to save a PDF.
+Setup installs Node and Python dependencies and creates `.env` from [the template](.env.example).
 
-Keep `.env` private. Restart the app after editing it. The default local limit is 40 checks per day. Restarting resets the local counter.
+1. Add your VirusTotal key to `VIRUSTOTAL_API_KEY` in `.env` (VirusTotal covers all four input types). Leave the other settings at their defaults or add optional keys below.
+2. Run `npm run dev` (development: frontend on [127.0.0.1:8343](http://127.0.0.1:8343), FastAPI on port `8342`) or `npm start` / [Start-TrustIssues.cmd](Start-TrustIssues.cmd) (production export served on [127.0.0.1:8341](http://127.0.0.1:8341)).
+3. Open the app, paste an indicator, and click **Check**. Click **Get report** to download a ProbeSafe PDF report.
+
+Keep `.env` private (it is excluded by `.gitignore`). Restart the server after editing `.env`. The default local limit is `40` checks per day (`DAILY_CHECK_LIMIT=40`); restarting resets the in-memory counter when no database is configured.
 
 ## Read a result
 
-The score helps you decide what to review first. The separate **Provider vote** shows **Unknown** when fewer than three providers give a verdict. A quarantine tag means review only. TrustIssues never blocks anything or saves a history of your checks.
+The 0–100 priority score ranks review urgency using the highest current source priority within a 30-day freshness window (**Policy 0.2** — scores are never added across providers). The separate **Provider vote** reports **Unknown** when fewer than three scoring providers give a verdict. A quarantine tag means review only — ProbeSafe never blocks traffic or saves check history.
 
-## Check a list
+## Additional providers
 
-**Bulk check** reads CSV, TXT and LOG files up to 1 MB. Use one value per line or a CSV with an `Indicator` column. **Extract IOCs** finds indicators in pasted text. Files and raw text stay in your browser. Only selected values go to the server.
-
-- **Extended check** runs up to 10 live lookups against your quota.
-- **Check database** compares up to 500 values against [locally configured feeds](docs/FEEDS.md).
-- **Export CSV** saves selected values or filtered results.
-
-<details>
-<summary>Additional providers</summary>
-
-| Optional key | Adds |
+| Optional `.env` key | Adds |
 | --- | --- |
-| `ABUSECH_AUTH_KEY` | ThreatFox domains and MalwareBazaar hashes |
-| `GOOGLE_SAFE_BROWSING_API_KEY` | Safe Browsing homepage checks |
-| `ABUSEIPDB_API_KEY` | IP abuse reports |
-| `IPINFO_TOKEN` | Network and country context |
-| `OTX_KEY` | AlienVault OTX mentions |
+| `ABUSECH_AUTH_KEY` | ThreatFox domains, MalwareBazaar hashes, and abuse.ch threat feeds |
+| `GOOGLE_SAFE_BROWSING_API_KEY` | Google Safe Browsing HTTPS homepage checks (completes 3-source domain vote) |
+| `ABUSEIPDB_API_KEY` | AbuseIPDB IP abuse confidence reports |
+| `IPINFO_TOKEN` | IPinfo ASN, network, and country context |
+| `OTX_KEY` | AlienVault OTX community pulse mentions |
 
-</details>
+## Database & Windows compatibility
 
-<details>
-<summary>Development and tests</summary>
+To enable `/dashboard`, bulk **Check database**, and persistent daily quotas, follow [docs/FEEDS.md](docs/FEEDS.md) to configure Supabase PostgreSQL (`DATABASE_URL` using the **Session pooler** on port `5432` with `?sslmode=require`, and `ENABLE_FEEDS=1`).
 
-Run `npm run dev` for [the app on port 8343](http://127.0.0.1:8343) and the API on port 8342. Press Ctrl+C to stop.
+- If Windows Smart App Control / Application Control blocks the compiled `psycopg_binary` DLL, ProbeSafe automatically falls back to pure-Python `pg8000` via [server/pgcompat.py](server/pgcompat.py).
 
-After setup, run the Python tests with `.venv\Scripts\python.exe -m pytest -q` on Windows or `.venv/bin/python -m pytest -q` on macOS and Linux.
+## Development and tests
 
-Run the browser logic tests with Node.js 22.6+.
+Run the Python backend unit tests:
+
+```sh
+.venv\Scripts\python.exe -m pytest -q server/test_evidence.py server/test_providers.py server/test_timestamps.py
+```
+
+*(Run `.venv\Scripts\python.exe -m pytest -q` or `.venv/bin/python -m pytest -q` on systems where `psycopg` loads natively.)*
+
+Run the browser logic tests with Node.js 22.6+:
 
 ```sh
 node --experimental-strip-types --test tests/indicators.mjs tests/timestamps.mjs
 ```
-
-</details>
